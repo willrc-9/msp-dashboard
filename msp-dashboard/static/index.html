@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zero-Friction Triage</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111318'/%3E%3Crect x='6' y='18' width='5' height='8' fill='%2322c55e'/%3E%3Crect x='13.5' y='12' width='5' height='14' fill='%233b82f6'/%3E%3Crect x='21' y='6' width='5' height='20' fill='%23ef4444'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo-wrap" id="logo-wrap" hidden><img id="logo" class="logo" alt=""></span>
+      <span class="company-name" id="company-name" hidden></span>
+      <h1>Zero-Friction Triage</h1>
+    </div>
+
+    <nav class="views" role="tablist" aria-label="Dashboard view">
+      <button role="tab" data-view="wallboard" aria-selected="true">TV Wallboard</button>
+      <button role="tab" data-view="gaps" aria-selected="false">Knowledge Gaps</button>
+      <button role="tab" data-view="split" aria-selected="false" class="only-wide">Split</button>
+    </nav>
+
+    <div class="status">
+      <span id="mode" class="pill pill-wait" title="Connecting to the dashboard server">Connecting</span>
+      <span id="updated" class="updated">Not synced yet</span>
+      <button id="refresh" type="button" class="btn">Refresh Now</button>
+    </div>
+  </header>
+  <div class="progress" aria-hidden="true"><div id="bar"></div></div>
+  <div id="banner" class="banner" role="status" hidden></div>
+
+  <main id="app" data-view="wallboard">
+    <section id="wallboard" class="wallboard" aria-label="Live queue">
+      <section class="board" aria-label="Open tickets by employee">
+        <section class="panel lane fire" aria-labelledby="h-fire">
+          <header class="panel-head">
+            <h2 id="h-fire">Unassigned</h2>
+            <span class="count-badge" id="c-fire">0</span>
+          </header>
+          <div class="list" id="fire"></div>
+          <p class="empty" id="e-fire" hidden>Nothing waiting. Every open ticket has an owner.</p>
+        </section>
+        <div id="employees" class="lanes"></div>
+      </section>
+
+      <section class="strip" aria-label="SLA and stale tickets">
+        <section class="panel sla" aria-labelledby="h-sla">
+          <header class="panel-head">
+            <h2 id="h-sla">High-priority SLA countdown</h2>
+            <span class="count" id="c-sla">0</span>
+          </header>
+          <div class="list" id="sla"></div>
+          <p class="empty" id="e-sla" hidden>No high-priority tickets are close to their SLA target.</p>
+        </section>
+
+        <section class="panel stale" aria-labelledby="h-stale">
+          <header class="panel-head">
+            <h2 id="h-stale">Waiting on customer</h2>
+            <span class="count" id="c-stale">0</span>
+          </header>
+          <div class="list" id="stale"></div>
+          <p class="empty" id="e-stale" hidden>No tickets have been waiting on a customer for 3 days or more.</p>
+        </section>
+      </section>
+    </section>
+
+    <section id="gaps" class="panel gaps" aria-labelledby="h-gaps">
+      <header class="panel-head">
+        <h2 id="h-gaps">Knowledge gaps, <span id="gap-month">this month</span></h2>
+      </header>
+      <dl class="stats" id="gap-stats"></dl>
+      <div class="table-wrap">
+        <table class="leaderboard">
+          <thead>
+            <tr>
+              <th scope="col" class="c-rank">#</th>
+              <th scope="col">Issue category</th>
+              <th scope="col" class="c-num">Tickets this month</th>
+              <th scope="col">Status</th>
+              <th scope="col">Article last updated</th>
+              <th scope="col">Hudu</th>
+            </tr>
+          </thead>
+          <tbody id="gap-rows"></tbody>
+        </table>
+      </div>
+      <p class="empty" id="e-gaps" hidden>Every issue category closed this month has a current Hudu article.</p>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
